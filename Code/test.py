@@ -1,16 +1,10 @@
 import cv2
 import numpy as np
-import argparse
-import libsvm
 import tensorflow as tf
 from tensorflow import keras
-from matplotlib import pyplot as plt
-
-from libsvm.svmutil import *
 
 Gap_Threshold = 50
 
-# model_t = svm_load_model('/home/sakthi/MSRUAS/sherlock_dataset/alpha')
 img = cv2.imread('123.jpg')
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 

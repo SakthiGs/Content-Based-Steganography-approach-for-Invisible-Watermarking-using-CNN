@@ -2,9 +2,11 @@
 
 M.Tech. project by **Sakthi Prabhu Gunasekar** · M. S. Ramaiah University of Applied Sciences, Bengaluru
 
-This project hides text in photographs using *Dancing Men* symbols. A content-based mask controls which pixels change. After extraction, a convolutional neural network (CNN) reads the symbols back as text.
+This image steganography project hides text in photographs by embedding *Dancing Men* symbols in selected pixels. OpenCV separates the recovered symbols, and a convolutional neural network (CNN) built with TensorFlow and Keras reads them back as text.
 
 Across **83 image–message pairs**, the watermarked photographs averaged **0.9881 SSIM**. The recovered text had a **1.71% character error rate**, yet only **21 of 83** messages matched after removing whitespace.
+
+**Try it locally.** Run `python3 summarize.py` from the repository root to [reproduce the results](#reproduce-the-results) using only the Python standard library.
 
 ## The same message in two photographs
 
@@ -62,6 +64,8 @@ The check reproduces the logged counts and distances for **82 of 83 pairs**. The
 ## Project scope
 
 The repository includes the [training and recognition scripts](Code/), [sample inputs](Input/), [intermediate images and decoded text](Output/) and measurement files. The original embedding application, training folders (`Sample_DT/train` and `Sample_DT/val`) and trained weights (`alpha.h5`) are absent. A full training and watermarking run requires those components.
+
+The CNN scripts use TensorFlow, OpenCV and NumPy. [Training](Code/train.py) expects the two folders above in the working directory. The [example recognition script](Code/test.py) expects an extracted symbol image named `123.jpg` and the trained model `alpha.h5` in that directory. The [results summary](summarize.py) runs independently of these scripts.
 
 The experiments did not test resizing or JPEG recompression. Either can change the low-order bits used for recovery. The symbols alone do not provide encryption.
 

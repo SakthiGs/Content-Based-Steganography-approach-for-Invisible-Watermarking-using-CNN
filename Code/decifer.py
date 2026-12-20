@@ -4,11 +4,8 @@
 
 import cv2
 import numpy as np
-import argparse
-import libsvm
 import tensorflow as tf
 from tensorflow import keras
-from matplotlib import pyplot as plt
 
 def Decifer(img):
     Gap_Threshold = 55

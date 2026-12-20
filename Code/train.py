@@ -1,10 +1,6 @@
 import tensorflow as tf
-
-import os
 import cv2
 import numpy as np
-import argparse
-from matplotlib import pyplot as plt
 
 
 def Localize(image, label):
